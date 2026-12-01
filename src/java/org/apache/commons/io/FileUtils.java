@@ -225,6 +225,23 @@ public class FileUtils {
         return size / (ONE_KB * 1000);
     }
 
+    /**
+     * Waits until a file has stopped growing.
+     *
+     * @param file  the file to watch
+     * @param pollMillis  the time between two size checks, in milliseconds
+     * @throws InterruptedException if interrupted while waiting
+     */
+    public static void waitUntilStable(File file, long pollMillis) throws InterruptedException {
+        long previous = -1;
+        long current = file.length();
+        while (current != previous || current == 0) {
+            Thread.sleep(pollMillis);
+            previous = current;
+            current = file.length();
+        }
+    }
+
     //-----------------------------------------------------------------------
     /**
      * Implements the same behaviour as the "touch" utility on Unix. It creates
