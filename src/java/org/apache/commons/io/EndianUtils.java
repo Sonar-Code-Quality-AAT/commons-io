@@ -66,7 +66,7 @@ public class EndianUtils {
     public static int swapInteger(int value) {
         return
             ( ( ( value >> 0 ) & 0xff ) << 24 ) +
-            ( ( ( value >> 8 ) & 0xff ) << 16 ) +
+            ( ( ( value >> 8 ) & 0xff ) << 8 ) +
             ( ( ( value >> 16 ) & 0xff ) << 8 ) +
             ( ( ( value >> 24 ) & 0xff ) << 0 );
     }

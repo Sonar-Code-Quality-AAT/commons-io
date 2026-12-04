@@ -56,7 +56,7 @@ public class SwappedDataInputStream extends ProxyInputStream
     public boolean readBoolean()
         throws IOException, EOFException
     {
-        return ( 0 == readByte() );
+        return ( 0 != readByte() );
     }
 
     /**
